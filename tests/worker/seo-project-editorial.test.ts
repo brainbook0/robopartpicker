@@ -20,6 +20,7 @@ beforeAll(async () => {
     insertProject("p-osr", "nasa-jpl-open-source-rover", "JPL Open Source Rover"),
     insertProject("p-openbot", "openbot", "OpenBot"),
     insertProject("p-openmower", "openmower", "OpenMower"),
+    insertProject("p-opencat", "opencat-quadruped-robot", "OpenCat"),
     insertProject("p-other", "some-other-robot", "Some Other Robot"),
   ]);
 });
@@ -86,6 +87,16 @@ describe("curated project editorial section", () => {
     // The project's own build-guide figure, as written upstream.
     expect(doc.bodyHtml).toContain("€700");
     expect(doc.bodyHtml).toContain("github.com/ClemensElflein/OpenMower");
+    expect(doc.robots).toMatch(/^index,follow/u);
+  });
+
+  it("injects the OpenCat build notes on its project page", async () => {
+    const doc = await resolveSeoDocument(env.DB, "/projects/opencat-quadruped-robot", origin);
+    expect(doc.bodyHtml).toContain("OpenCat at a glance");
+    expect(doc.bodyHtml).toContain("The hardware it runs on");
+    expect(doc.bodyHtml).toContain("30,000+ robots shipped");
+    expect(doc.bodyHtml).toContain("NyBoard");
+    expect(doc.bodyHtml).toContain("github.com/PetoiCamp/OpenCat-Quadruped-Robot");
     expect(doc.robots).toMatch(/^index,follow/u);
   });
 });

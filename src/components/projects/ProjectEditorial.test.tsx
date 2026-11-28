@@ -9,6 +9,7 @@ const xlerobot = projectEditorial("xlerobot") ?? [];
 const osr = projectEditorial("nasa-jpl-open-source-rover") ?? [];
 const openbot = projectEditorial("openbot") ?? [];
 const openmower = projectEditorial("openmower") ?? [];
+const opencat = projectEditorial("opencat-quadruped-robot") ?? [];
 
 describe("ProjectEditorial", () => {
   it("renders nothing when the project has no curated notes", () => {
@@ -102,5 +103,15 @@ describe("ProjectEditorial", () => {
     const repos = screen.getAllByRole("link", { name: "ClemensElflein/OpenMower" });
     expect(repos.length).toBeGreaterThan(0);
     expect(repos[0]).toHaveAttribute("href", "https://github.com/ClemensElflein/OpenMower");
+  });
+
+  it("renders the source-backed OpenCat build notes", () => {
+    render(<ProjectEditorial sections={opencat} />);
+    expect(screen.getByText("OpenCat at a glance")).toBeInTheDocument();
+    expect(screen.getByText("The hardware it runs on")).toBeInTheDocument();
+    // The project's own traction figures, as written upstream.
+    expect(screen.getByText(/30,000\+/)).toBeInTheDocument();
+    const repo = screen.getByRole("link", { name: "PetoiCamp/OpenCat" });
+    expect(repo).toHaveAttribute("href", "https://github.com/PetoiCamp/OpenCat-Quadruped-Robot");
   });
 });

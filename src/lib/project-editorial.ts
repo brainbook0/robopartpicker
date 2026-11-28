@@ -831,6 +831,132 @@ export const PROJECT_EDITORIAL: Record<string, EditorialSection[]> = {
       ],
     },
   ],
+  "opencat-quadruped-robot": [
+    {
+      heading: "OpenCat at a glance",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            {
+              text: "OpenCat is Petoi's open-source framework for building and programming quadruped robots: an Arduino- and Raspberry Pi-based stack that handles gait coordination, servo control and IMU integration so a builder can focus on what sits on top of it. It is the framework behind two mini robot kits, the Bittle robot dog and the Nybble robot cat.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          segments: [
+            { text: "Source: " },
+            { text: "PetoiCamp/OpenCat", href: "https://github.com/PetoiCamp/OpenCat-Quadruped-Robot" },
+            { text: " README (MIT)." },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Where it came from",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            {
+              text: "Inspired by Boston Dynamics' Spot, Dr. Rongzhong Li started OpenCat in his dorm at Wake Forest University in 2016, aiming to make agile quadruped robots affordable and hackable for researchers, educators and makers rather than only well-funded labs.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          segments: [
+            {
+              text: "The repository reports 30,000+ robots shipped across all channels, in 60+ countries, US$1M+ raised across two earlier Kickstarter and Indiegogo campaigns, and 14 academic papers citing the platform.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "The hardware it runs on",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            {
+              text: "This repository targets the NyBoard, a customised Arduino board based on the ATmega328P that coordinates up to 12 high-performance servos for walking, running, jumping and backflipping.",
+            },
+          ],
+        },
+        {
+          type: "ul",
+          items: [
+            [{ text: "Bittle — a 9-DOF robot dog (1 servo on the head, 8 on the legs)." }],
+            [{ text: "Nybble — an 11-DOF robot cat (2 on the head, 1 on the tail, 8 on the legs)." }],
+          ],
+        },
+        {
+          type: "p",
+          segments: [
+            {
+              text: "It extends with Petoi's sensor pack, an intelligent camera module, or a Raspberry Pi / Nvidia Jetson Nano co-processor over wired or wireless links. The current generation (Bittle X, Nybble Q) runs on ESP32/BiBoard in the separate ",
+            },
+            { text: "OpenCatESP32", href: "https://github.com/PetoiCamp/OpenCatEsp32-Quadruped-Robot" },
+            { text: " repository; this page covers the legacy NyBoard platform." },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "What the framework gives you",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            [{ text: "Multi-language — C/C++, Python and block-based coding." }],
+            [{ text: "Open hardware and software — fork, modify and extend it without vendor lock-in." }],
+            [{ text: "Arduino and Raspberry Pi native, using the tools you already have." }],
+            [{ text: "Sensor integration — cameras, touch, IMUs, ultrasonic and more." }],
+            [{ text: "Sim-to-real — run reinforcement-learning experiments on an affordable robot." }],
+            [{ text: "ROS compatible — community-documented SLAM, navigation and perception pipelines." }],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Getting started",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            { text: "The build and setup guide lives at " },
+            { text: "docs.petoi.com", href: "https://docs.petoi.com" },
+            {
+              text: ". The repository's walkthrough: clone the repo, open OpenCat.ino and select your robot (BITTLE or NYBBLE) and board (NyBoard_V1_0), enter configuration mode to reset joint offsets and calibrate the IMU with the robot flat on a table, then switch to MAIN_SKETCH and re-upload. The Serial Monitor runs at 115200 baud with no line ending.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          segments: [
+            {
+              text: "A Bluetooth dongle adds Petoi's iOS/Android app for a friendlier calibration UI, and the robot can also be driven by infrared remote, Python or the Serial Monitor.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Community and research",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            {
+              text: "Firmware hacking and porting happens in r/OpenCat, while r/Petoi and the Petoi Facebook group cover hardware questions, builds, quadruped coding, reinforcement-learning experiments and 3D-printed parts. The repository's research spotlight collects the academic work built on the platform.",
+            },
+          ],
+        },
+      ],
+    },
+  ],
 };
 
 export function projectEditorial(slug: string): EditorialSection[] | undefined {
