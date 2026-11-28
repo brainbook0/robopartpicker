@@ -10,6 +10,7 @@ const osr = projectEditorial("nasa-jpl-open-source-rover") ?? [];
 const openbot = projectEditorial("openbot") ?? [];
 const openmower = projectEditorial("openmower") ?? [];
 const opencat = projectEditorial("opencat-quadruped-robot") ?? [];
+const donkeycar = projectEditorial("donkeycar") ?? [];
 
 describe("ProjectEditorial", () => {
   it("renders nothing when the project has no curated notes", () => {
@@ -113,5 +114,16 @@ describe("ProjectEditorial", () => {
     expect(screen.getByText(/30,000\+/)).toBeInTheDocument();
     const repo = screen.getByRole("link", { name: "PetoiCamp/OpenCat" });
     expect(repo).toHaveAttribute("href", "https://github.com/PetoiCamp/OpenCat-Quadruped-Robot");
+  });
+
+  it("renders the source-backed Donkeycar build notes", () => {
+    render(<ProjectEditorial sections={donkeycar} />);
+    expect(screen.getByText("Donkeycar at a glance")).toBeInTheDocument();
+    expect(screen.getByText("A car is a pipeline of parts")).toBeInTheDocument();
+    expect(screen.getByText("The three autopilots")).toBeInTheDocument();
+    // Autopilot frameworks quoted from the repository's README.
+    expect(screen.getByText(/TensorFlow Lite/)).toBeInTheDocument();
+    const repo = screen.getByRole("link", { name: "autorope/donkeycar" });
+    expect(repo).toHaveAttribute("href", "https://github.com/autorope/donkeycar");
   });
 });

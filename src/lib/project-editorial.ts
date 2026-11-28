@@ -957,6 +957,137 @@ export const PROJECT_EDITORIAL: Record<string, EditorialSection[]> = {
       ],
     },
   ],
+  "donkeycar": [
+    {
+      heading: "Donkeycar at a glance",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            {
+              text: "Donkeycar is a minimalist, modular self-driving library for Python, written for hobbyists and students so a small RC car can be taught to drive itself with fast experimentation and easy community contributions. The project reports it is actively used at high-school and university level for learning and research, and it ships a rich graphical interface plus a simulator so you can experiment with self-driving before you build a physical car.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          segments: [
+            { text: "Source: " },
+            { text: "autorope/donkeycar", href: "https://github.com/autorope/donkeycar" },
+            { text: " README (MIT). The catalogue lists this repository as robotics software for mobile robots, so its \u201cbill of materials\u201d is the software plus the hardware you choose, not a fixed parts list." },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "What you would use it for",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            [{ text: "Build a robot and teach it to drive itself." }],
+            [{ text: "Experiment with autopilots, GPS, computer vision and neural networks." }],
+            [{ text: "Compete in self-driving races such as DIY Robocars, including online simulator races against competitors from around the world." }],
+            [{ text: "Learn alongside an active online community." }],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "A car is a pipeline of parts",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            {
+              text: "A Donkeycar is organised as a vehicle template: a pipeline of software parts that run in order on each pass through the vehicle loop, reading inputs and writing outputs to the car's memory. The README's own description of a typical car:",
+            },
+          ],
+        },
+        {
+          type: "ul",
+          items: [
+            [{ text: "Cameras \u2014 many kinds, including 3D cameras and lidar." }],
+            [{ text: "GPS \u2014 position readings from a GPS receiver." }],
+            [{ text: "Controllers \u2014 steering and throttle from PS3, PS4, XBox, WiiU, Nimbus and Logitech Bluetooth game controllers, a browser WebUI, or an onscreen phone touch controller." }],
+            [{ text: "Motors \u2014 acceleration and steering across drivetrains including the ESC/steering-servo layout common to most RC cars, and differential drive." }],
+            [{ text: "Data stores \u2014 telemetry such as camera images, steering and throttle inputs, and lidar data." }],
+            [{ text: "Autopilot \u2014 drives the car (see below)." }],
+          ],
+        },
+        {
+          type: "p",
+          segments: [
+            { text: "If no existing part does what you want, the framework is built for you to write your own part and add it to a template." },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "The three autopilots",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            [{ text: "Deep learning \u2014 trained from your own driving data; supports TensorFlow, TensorFlow Lite and PyTorch, with many model architectures." }],
+            [{ text: "GPS path following \u2014 follows a recorded path." }],
+            [{ text: "Computer vision \u2014 classical vision-based driving." }],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "What you need to know first",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            {
+              text: "The README's own answer is nothing: it is designed as the \u201cHello World\u201d of autonomous driving. It helps to be comfortable with a little Python (the file you edit, myconfig.py, is a Python file), the Raspberry Pi, and the Linux command-line shell \u2014 but none of it is required to start.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Install and get driving",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            {
+              text: "Donkeycar uses uv for environment management. On a Raspberry Pi, camera support needs system packages (python3-libcamera, python3-picamera2), so the README creates the venv with --system-site-packages on Python 3.13 (Raspberry Pi OS Trixie); then install from PyPI with donkeycar[pi] (or [macos] / [pc]). Once the venv is active, the donkey command is available from any directory.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          segments: [
+            {
+              text: "The documented flow is: build the car, install the software, choose an autopilot template, calibrate the car, then get driving.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Community and where to start",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            { text: "Build instructions and software documentation live at " },
+            { text: "docs.donkeycar.com", href: "https://docs.donkeycar.com" },
+            { text: "; project updates are at " },
+            { text: "donkeycar.com", href: "https://donkeycar.com" },
+            { text: "; and the community gathers on the " },
+            { text: "Donkeycar Discord", href: "https://discord.gg/PN6kFeA" },
+            { text: ". Races are run by DIY Robocars." },
+          ],
+        },
+      ],
+    },
+  ],
 };
 
 export function projectEditorial(slug: string): EditorialSection[] | undefined {

@@ -21,6 +21,7 @@ beforeAll(async () => {
     insertProject("p-openbot", "openbot", "OpenBot"),
     insertProject("p-openmower", "openmower", "OpenMower"),
     insertProject("p-opencat", "opencat-quadruped-robot", "OpenCat"),
+    insertProject("p-donkeycar", "donkeycar", "Donkeycar"),
     insertProject("p-other", "some-other-robot", "Some Other Robot"),
   ]);
 });
@@ -97,6 +98,16 @@ describe("curated project editorial section", () => {
     expect(doc.bodyHtml).toContain("30,000+ robots shipped");
     expect(doc.bodyHtml).toContain("NyBoard");
     expect(doc.bodyHtml).toContain("github.com/PetoiCamp/OpenCat-Quadruped-Robot");
+    expect(doc.robots).toMatch(/^index,follow/u);
+  });
+
+  it("injects the Donkeycar build notes on its project page", async () => {
+    const doc = await resolveSeoDocument(env.DB, "/projects/donkeycar", origin);
+    expect(doc.bodyHtml).toContain("Donkeycar at a glance");
+    expect(doc.bodyHtml).toContain("A car is a pipeline of parts");
+    expect(doc.bodyHtml).toContain("The three autopilots");
+    expect(doc.bodyHtml).toContain("TensorFlow Lite");
+    expect(doc.bodyHtml).toContain("github.com/autorope/donkeycar");
     expect(doc.robots).toMatch(/^index,follow/u);
   });
 });
