@@ -39,6 +39,7 @@ import { handleMcpRequest } from "./mcp";
 import { handlePrivateMcpRequest, privateMcpResourceMetadata } from "./mcp-private";
 import { serveLlmsText, serveProjectBadge, serveProjectFeed, serveQueryIndex, serveQueryPage, serveRobots, serveSeoAsset, serveSitemap, serveGlossaryIndex, serveComparisonIndex, serveComparisonPage, servePriceIndex, serveAllProjects, serveAllParts, serveStateOfOpenRobotics, serveStateOfOpenRoboticsJson } from "./services/seo";
 import { canonicalRedirectUrl, DEFAULT_PRODUCTION_BASE_URL } from "../src/lib/public-seo";
+import { LEGACY_PROJECT_ALIASES } from "./legacy-project-aliases";
 
 export const app = new Hono<AppBindings>();
 
@@ -262,6 +263,9 @@ app.on(["GET", "HEAD"], "/api/v1/state-of-open-robotics", serveStateOfOpenRoboti
 //   `/boms/therobotstudio-so-arm100-bom`.
 // - the two common RSS aliases `/feed` and `/rss.xml` -> `/feed.xml`.
 // - the pre-rewrite comparison slug `/compared-to/robopartpicker-vs-octopart` -> `/compared-to/vs-octopart`.
+// - the 19 duplicate project slugs from the 2026-08-13 import wave, which point at the same
+//   repository as their owner-prefixed 2026-08-17 twin (see ./legacy-project-aliases.ts). Both rows
+//   were published and advertised in sitemap.xml, so this consolidates the pair onto one page.
 // Registered before the parameterised routes they share a prefix with (`/compared-to/:slug`), because
 // Hono matches in registration order — an exact alias must precede the param route or it is shadowed.
 const legacyAliases: ReadonlyArray<readonly [string, string]> = [
@@ -273,6 +277,7 @@ const legacyAliases: ReadonlyArray<readonly [string, string]> = [
   ["/compared-to/robopartpicker-vs-octopart", "/compared-to/vs-octopart"],
   ["/feed", "/feed.xml"],
   ["/rss.xml", "/feed.xml"],
+  ...LEGACY_PROJECT_ALIASES,
 ];
 for (const [from, to] of legacyAliases) {
   app.on(["GET", "HEAD"], from, (c) => c.redirect(`${new URL(c.req.url).origin}${to}`, 301));

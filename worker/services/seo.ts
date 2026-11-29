@@ -11,6 +11,7 @@ import { COMPARISONS } from "../../src/lib/comparisons-data";
 import type { AppBindings, Env } from "../env";
 import { fileContentUrl } from "./file-urls";
 import { isKnownAppRoute } from "./app-routes";
+import { LEGACY_PROJECT_ALIAS_SOURCE_SLUGS } from "../legacy-project-aliases";
 
 const SOCIAL_IMAGE_PATH = "/robopartpicker-social.png";
 const LOGO_PATH = "/robopartpicker-logo.png";
@@ -212,7 +213,13 @@ export async function serveSitemap(c: Context<AppBindings>): Promise<Response> {
   // server-rendered. Sitemap only carries categories that actually have catalog rows.
   entries.push(...categories.filter((row) => FINDER_CATEGORIES.includes(row.category))
     .map((row) => ({ url: `${base}/finder/${encodeURIComponent(row.category)}`, lastModified: row.updated_at })));
-  entries.push(...projects.map((row) => ({ url: `${base}/projects/${encodeURIComponent(row.slug)}`, lastModified: row.updated_at })));
+  // One project row per repository. The 2026-08-13 import wave created a second public row for 19
+  // repos (see ../legacy-project-aliases.ts); those slugs 301 to the canonical owner-prefixed row,
+  // so advertising the redirect source here would point the crawler at a URL that immediately moves.
+  // The canonical target stays, so the repository is still advertised exactly once.
+  entries.push(...projects
+    .filter((row) => !LEGACY_PROJECT_ALIAS_SOURCE_SLUGS.has(row.slug))
+    .map((row) => ({ url: `${base}/projects/${encodeURIComponent(row.slug)}`, lastModified: row.updated_at })));
   // Only components with something a reader can use are advertised: source specifications, an
   // observed price, or real usage in a published project. 26,000 of the 34,760 catalog components
   // have none of the three and render a stub that literally says no specifications have been

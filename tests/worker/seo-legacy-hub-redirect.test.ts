@@ -1,5 +1,6 @@
 import { exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
+import { LEGACY_PROJECT_ALIASES, LEGACY_PROJECT_ALIAS_SOURCE_SLUGS } from "../../worker/legacy-project-aliases";
 
 // The bare /parts and /finder paths were advertised by an earlier crawler template, so
 // search engines still re-request them even though the app has no route there. They must
@@ -74,5 +75,33 @@ describe("legacy alias URLs redirect to their canonical page", () => {
     const res = await exports.default.fetch(new Request(`${origin}/feed.xml`, { redirect: "manual" }));
     expect(res.status).not.toBe(301);
     expect(res.headers.get("location")).toBeNull();
+  });
+});
+
+// The 2026-08-13 import wave left a second published, public row for 19 repos, so one repository was
+// reachable at two slugs and both were advertised in sitemap.xml. The duplicate slug must 301 to the
+// canonical owner-prefixed row, and the canonical row must never itself redirect.
+describe("duplicate project slugs redirect to the canonical row", () => {
+  it("has the 19 measured pairs", () => {
+    expect(LEGACY_PROJECT_ALIASES.length).toBe(19);
+    // Every source is a project slug, and the derived set matches one-for-one.
+    expect(LEGACY_PROJECT_ALIAS_SOURCE_SLUGS.size).toBe(19);
+    for (const [from] of LEGACY_PROJECT_ALIASES) expect(from.startsWith("/projects/")).toBe(true);
+  });
+
+  for (const [from, to] of LEGACY_PROJECT_ALIASES) {
+    it(`301s ${from} to ${to}`, async () => {
+      const res = await exports.default.fetch(new Request(`${origin}${from}`, { redirect: "manual" }));
+      expect(res.status).toBe(301);
+      expect(res.headers.get("location")).toBe(`${origin}${to}`);
+    });
+  }
+
+  it("never redirects a canonical target", async () => {
+    for (const [, to] of LEGACY_PROJECT_ALIASES) {
+      const res = await exports.default.fetch(new Request(`${origin}${to}`, { redirect: "manual" }));
+      expect(res.status, to).not.toBe(301);
+      expect(res.headers.get("location"), to).toBeNull();
+    }
   });
 });
