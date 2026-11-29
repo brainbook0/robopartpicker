@@ -252,7 +252,7 @@ export async function serveProjectFeed(c: Context<AppBindings>): Promise<Respons
   const rows = await c.env.DB.prepare(`SELECT slug, name, summary, updated_at FROM projects
     WHERE deleted_at IS NULL AND is_demo = 0 AND status = 'published' AND visibility = 'public'
     ORDER BY updated_at DESC LIMIT 100`).all<{ slug: string; name: string; summary: string | null; updated_at: string }>();
-  const items = rows.results.map((row) => {
+  const items = rows.results.filter((row) => !LEGACY_PROJECT_ALIAS_SOURCE_SLUGS.has(row.slug)).map((row) => {
     const link = `${base}/projects/${encodeURIComponent(row.slug)}`;
     return `<item><title>${xml(row.name)}</title><link>${xml(link)}</link><guid isPermaLink="true">${xml(link)}</guid><description>${xml(row.summary ?? "Source-linked robotics project on RoboPartPicker.")}</description><pubDate>${new Date(row.updated_at).toUTCString()}</pubDate></item>`;
   }).join("");
@@ -285,7 +285,7 @@ export async function serveLlmsText(c: Context<AppBindings>): Promise<Response> 
   const rows = await c.env.DB.prepare(`SELECT slug, name, summary FROM projects
     WHERE deleted_at IS NULL AND is_demo = 0 AND status = 'published' AND visibility = 'public'
     ORDER BY github_stars DESC, updated_at DESC LIMIT 100`).all<{ slug: string; name: string; summary: string | null }>();
-  const projects = rows.results.map((row) => `- [${plain(row.name)}](${base}/projects/${encodeURIComponent(row.slug)}): ${plain(row.summary ?? "Source-linked robotics project.")}`).join("\n");
+  const projects = rows.results.filter((row) => !LEGACY_PROJECT_ALIAS_SOURCE_SLUGS.has(row.slug)).map((row) => `- [${plain(row.name)}](${base}/projects/${encodeURIComponent(row.slug)}): ${plain(row.summary ?? "Source-linked robotics project.")}`).join("\n");
   // Citable, current census figures. AI answer engines and agents that read llms.txt can only
   // cite RPP as a source if the file carries the numbers, not just links to them, so the
   // headline counts are computed live here from the same definitions the census page documents.
@@ -1588,12 +1588,17 @@ export async function serveAllProjects(c: Context<AppBindings>): Promise<Respons
   // 2,422 of the catalog's project pages had no inbound internal link: the /projects hub renders 24
   // and paginates client-side, so a crawler could only reach the rest through the sitemap. This
   // server-rendered index links every published project exactly once, grouped by robot category.
-  const rows = await collectRows<{ slug: string; name: string; robot_category: string | null; license_spdx: string | null }>(
+  // One project row per repository: the 2026-08-13 import wave left a second public row for 19
+  // repos (see ../legacy-project-aliases.ts). Those slugs 301 to the canonical owner-prefixed row,
+  // so linking them here would (a) point the crawler at a URL that immediately redirects and
+  // (b) advertise one repository twice. The canonical row is still linked, so every repository
+  // stays reachable exactly once — the same exclusion sitemap.xml already applies.
+  const rows = (await collectRows<{ slug: string; name: string; robot_category: string | null; license_spdx: string | null }>(
     c.env.DB,
     `SELECT slug, name, robot_category, license_spdx FROM projects
       WHERE deleted_at IS NULL AND is_demo = 0 AND status = 'published' AND visibility = 'public'
       ORDER BY COALESCE(robot_category, 'other') COLLATE NOCASE, name COLLATE NOCASE`,
-  );
+  )).filter((row) => !LEGACY_PROJECT_ALIAS_SOURCE_SLUGS.has(row.slug));
   const groups = new Map<string, typeof rows>();
   for (const row of rows) {
     const key = row.robot_category || "other";
@@ -1604,7 +1609,7 @@ export async function serveAllProjects(c: Context<AppBindings>): Promise<Respons
     `<h2>${esc(category)} (${items.length})</h2>\n<ul>${items.map((r) =>
       `<li><a href="${base}/projects/${encodeURIComponent(r.slug)}">${esc(r.name)}</a>${r.license_spdx ? ` — ${esc(r.license_spdx)}` : ""}</li>`).join("")}</ul>`).join("\n");
   const body = `<h1>Every robotics project in the catalog</h1>
-<p class="meta">${rows.length.toLocaleString()} published open robotics projects, grouped by robot category. Each entry links to its source, license, technical files and bill-of-materials state.</p>
+<p class="meta">${rows.length.toLocaleString()} published open robotics repositories (one entry per repository; an early import left a few duplicates that now redirect to their canonical entry), grouped by robot category. Each entry links to its source, license, technical files and bill-of-materials state.</p>
 ${sections}
 <p><a href="${base}/projects">Back to project discovery</a> · <a href="${base}/boms">Bills of materials</a> · <a href="${base}/parts/actuator">Component catalog</a></p>`;
   const html = queryShell(
