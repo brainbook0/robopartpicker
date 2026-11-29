@@ -1088,6 +1088,163 @@ export const PROJECT_EDITORIAL: Record<string, EditorialSection[]> = {
       ],
     },
   ],
+  "nate711-stanforddoggoproject": [
+    {
+      heading: "Stanford Doggo at a glance",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            {
+              text: "Stanford Doggo is a shoebox-sized, under-5 kg quadruped built by Stanford Student Robotics as an accessible platform for legged-robot research. The project states it holds the record among all robots for the highest vertical jumping agility (maximum jump height divided by the time from actuation to apogee) and can jump about twice as high as any existing quadruped. It is a research platform first: the README warns it is not meant to carry heavy loads or climb very aggressive terrain.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          segments: [
+            { text: "Source: " },
+            { text: "Nate711/StanfordDoggoProject", href: "https://github.com/Nate711/StanfordDoggoProject" },
+            { text: " README (MIT). Full technical details are published in the team's ICRA 2019 paper (" },
+            { text: "arXiv:1905.04254", href: "https://arxiv.org/abs/1905.04254" },
+            { text: ")." },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Project status: end-of-life, and the successor",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            {
+              text: "The README opens with a 2024 end-of-life notice: after six years the team has stopped supporting Stanford Doggo and is building a new robot, Pupper v3, whose preliminary documentation is public. The hardware and software here remain fully open and buildable; only upstream support has ended.",
+            },
+          ],
+        },
+        {
+          type: "ul",
+          items: [
+            [
+              {
+                text: "Successor specs, as listed by the project: 400 W GIM4305 brushless motors, a Raspberry Pi 5, a reinforcement-learning locomotion policy out of the box, a Luxonis SR depth camera and an LCD for debugging \u2014 with a bill of materials the project puts at roughly US$1000.",
+              },
+            ],
+            [
+              { text: "Pupper v3 preliminary docs: " },
+              { text: "pupper-v3-documentation.readthedocs.io", href: "https://pupper-v3-documentation.readthedocs.io/en/latest/index.html" },
+              { text: ", linked from the Doggo README." },
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "What it can do",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            [{ text: "Walks, trots, bounds, pronks and jumps, driven by different open-loop leg trajectories." }],
+            [{ text: "Weighs a little under 5 kg, which the README notes makes it easy and safe to develop on." }],
+            [{ text: "Not designed to carry heavy loads or climb very aggressive terrain." }],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "The mechanics (from the README's design notes)",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            {
+              text: "Doggo has four 2-DOF legs of the SCARA flavour: each is a five-bar linkage whose two upper links are driven co-axially. The README is candid that the coaxial mechanism is the most complex part of the robot and the most troublesome to get right.",
+            },
+          ],
+        },
+        {
+          type: "ul",
+          items: [
+            [
+              {
+                text: "Coaxial per-leg drive \u2014 two TMotor MN5212 motors per leg drive the coaxial shafts through 6 mm wide, 3 mm pitch GT2 belts (16T to 48T pulleys). The team printed the pulleys themselves (Xometry SLS) and used a waterjet aluminium bracket to hold belt tension.",
+              },
+            ],
+            [{ text: "Legs \u2014 the links are waterjet-cut; the README used Big Blue Saw. Each joint is two deep-groove ball bearings in one link with a shoulder bolt threading into the opposing link." }],
+            [{ text: "Feet \u2014 silicone, cast in a 3D-printed two-part mould." }],
+            [{ text: "Frame \u2014 two 4 mm carbon-fibre side panels joined by two 1/32 in 5052 aluminium sheet parts; the panels are canted inwards, so the aluminium tabs were folded by hand rather than on a brake." }],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "The electronics",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            [{ text: "Four ODrive v3.5 (48 V) motor controllers, two per leg, mounted on the carbon-fibre side panels." }],
+            [{ text: "A Teensy 3.5 as the central brain, talking to the ODrives over four separate UART lines at 500,000 baud." }],
+            [{ text: "A Sparkfun BNO080 IMU and a 5 mW XBee radio for telemetry and commands." }],
+            [{ text: "Power and safety \u2014 a quadcopter power-distribution board, a Gigavac P105 Mini-Tactor relay that lets an off-board E-stop cut power, and two 1000 mAh 6S Tattu LiPo packs." }],
+            [{ text: "Motor feedback \u2014 each motor carries an AS5047P encoder (this build uses its incremental interface)." }],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "The software",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            {
+              text: "The brains are split between the ODrives and the Teensy. The documented flow is: flash the custom ODrive firmware onto the four motor controllers and configure them with doggo_setup.py (update the gear_ratio if your mechanics differ), then upload the Doggo code to the central microcontroller.",
+            },
+          ],
+        },
+        {
+          type: "ul",
+          items: [
+            [{ text: "On power-up the four legs run a calibration routine to sync motors and encoders, then the robot enters an idle mode." }],
+            [{ text: "From idle you send serial commands over the wireless XBee link to make it trot, jump and so on." }],
+            [{ text: "A state machine switches between behaviours; gaits are produced by commanding different sinusoidal open-loop leg trajectories (flight and stance half-curves) with varied timing and virtual leg compliance." }],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Building one \u2014 where to start",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            [{ text: "The Hardware folder links the Fusion 360 CAD model, which the README says includes all the parts you need to source." }],
+            [{ text: "Many custom parts are 3D-printed or waterjet (not manually milled), so most of the work is post-processing \u2014 for example drilling and tapping a set-screw hole on each waterjet leg assembly." }],
+            [{ text: "The README links a work-in-progress bill of materials (a public Google Sheet) rather than a finished parts list." }],
+            [{ text: "Code lives in Nate711/Doggo (the Teensy code) and the ODrive fork in Nate711/ODrive; the README owner is reachable by email or GitHub issue." }],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Source and citation",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            { text: "Every figure on this page is quoted from the " },
+            { text: "Nate711/StanfordDoggoProject", href: "https://github.com/Nate711/StanfordDoggoProject" },
+            { text: " README (MIT licence), retrieved 2026-11-29. If you reuse any of this project, the README asks you to cite the team's ICRA 2019 paper: " },
+            { text: "arXiv:1905.04254", href: "https://arxiv.org/abs/1905.04254" },
+            { text: "." },
+          ],
+        },
+      ],
+    },
+  ],
 };
 
 export function projectEditorial(slug: string): EditorialSection[] | undefined {

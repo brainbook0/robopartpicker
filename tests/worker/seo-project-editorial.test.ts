@@ -22,6 +22,7 @@ beforeAll(async () => {
     insertProject("p-openmower", "openmower", "OpenMower"),
     insertProject("p-opencat", "opencat-quadruped-robot", "OpenCat"),
     insertProject("p-donkeycar", "donkeycar", "Donkeycar"),
+    insertProject("p-stanford-doggo", "nate711-stanforddoggoproject", "Stanford Doggo"),
     insertProject("p-other", "some-other-robot", "Some Other Robot"),
   ]);
 });
@@ -108,6 +109,17 @@ describe("curated project editorial section", () => {
     expect(doc.bodyHtml).toContain("The three autopilots");
     expect(doc.bodyHtml).toContain("TensorFlow Lite");
     expect(doc.bodyHtml).toContain("github.com/autorope/donkeycar");
+    expect(doc.robots).toMatch(/^index,follow/u);
+  });
+
+  it("injects the Stanford Doggo build notes on its project page", async () => {
+    const doc = await resolveSeoDocument(env.DB, "/projects/nate711-stanforddoggoproject", origin);
+    expect(doc.bodyHtml).toContain("Stanford Doggo at a glance");
+    expect(doc.bodyHtml).toContain("The electronics");
+    expect(doc.bodyHtml).toContain("TMotor MN5212");
+    expect(doc.bodyHtml).toContain("ODrive v3.5");
+    expect(doc.bodyHtml).toContain("US$1000");
+    expect(doc.bodyHtml).toContain("github.com/Nate711/StanfordDoggoProject");
     expect(doc.robots).toMatch(/^index,follow/u);
   });
 });

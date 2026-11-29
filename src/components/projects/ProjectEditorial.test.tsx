@@ -11,6 +11,7 @@ const openbot = projectEditorial("openbot") ?? [];
 const openmower = projectEditorial("openmower") ?? [];
 const opencat = projectEditorial("opencat-quadruped-robot") ?? [];
 const donkeycar = projectEditorial("donkeycar") ?? [];
+const stanfordDoggo = projectEditorial("nate711-stanforddoggoproject") ?? [];
 
 describe("ProjectEditorial", () => {
   it("renders nothing when the project has no curated notes", () => {
@@ -125,5 +126,18 @@ describe("ProjectEditorial", () => {
     expect(screen.getByText(/TensorFlow Lite/)).toBeInTheDocument();
     const repo = screen.getByRole("link", { name: "autorope/donkeycar" });
     expect(repo).toHaveAttribute("href", "https://github.com/autorope/donkeycar");
+  });
+
+  it("renders the source-backed Stanford Doggo build notes", () => {
+    render(<ProjectEditorial sections={stanfordDoggo} />);
+    expect(screen.getByText("Stanford Doggo at a glance")).toBeInTheDocument();
+    expect(screen.getByText("The electronics")).toBeInTheDocument();
+    expect(screen.getByText("The mechanics (from the README's design notes)")).toBeInTheDocument();
+    // Successor cost, quoted from the repository's README.
+    expect(screen.getByText(/US\$1000/)).toBeInTheDocument();
+    // The repo link is cited in two sections, so allow >1 match; all point at the same repo.
+    const repos = screen.getAllByRole("link", { name: "Nate711/StanfordDoggoProject" });
+    expect(repos.length).toBeGreaterThan(0);
+    expect(repos[0]).toHaveAttribute("href", "https://github.com/Nate711/StanfordDoggoProject");
   });
 });
