@@ -1245,6 +1245,133 @@ export const PROJECT_EDITORIAL: Record<string, EditorialSection[]> = {
       ],
     },
   ],
+  "koch-v1-1": [
+    {
+      heading: "Koch v1.1 at a glance",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            {
+              text: "Koch v1.1 is a low-cost 6-DOF robot arm built as a leader/follower pair: the follower carries the gripper and executes motion, while the leader is the hand-guided arm you move to teach it. It is jess-moss's reworked version of Alexander Koch's original low-cost arm, with the assembly pain points filed down, and it is widely built as a LeRobot-compatible teleoperation and data-collection arm.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          segments: [
+            { text: "Source: " },
+            { text: "jess-moss/koch-v1-1", href: "https://github.com/jess-moss/koch-v1-1" },
+            { text: " README (Apache-2.0), which builds on " },
+            { text: "AlexanderKoch-Koch/low_cost_robot", href: "https://github.com/AlexanderKoch-Koch/low_cost_robot" },
+            { text: "." },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "What v1.1 changed from the original Koch arm",
+      blocks: [
+        { type: "p", segments: [{ text: "The README lists the changes made to ease assembly:" }] },
+        {
+          type: "ul",
+          items: [
+            [{ text: "Hardware model clean-up — fixed screw interferences, removed extraneous material, standardised hole sizes and removed screws that fastened into plastic; added a board platform to the leader." }],
+            [{ text: "A leader-arm platform, so the follower can pick objects off the ground (the original configuration could not)." }],
+            [{ text: "No soldering iron and no manual voltage-converter adjustment — the DC converter was replaced." }],
+            [{ text: "SolidWorks models added, so the community can contribute to the design." }],
+            [{ text: "A wiring diagram added." }],
+            [{ text: "An assembly video for both arms, with SolidWorks animations." }],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "The two arms and their motors",
+      blocks: [
+        { type: "p", segments: [{ text: "Both arms use Robotis Dynamixel bus servos, 12 in total across the pair:" }] },
+        {
+          type: "ul",
+          items: [
+            [{ text: "Leader arm — 6 × Dynamixel XL330-M077-T." }],
+            [{ text: "Follower arm — 2 × Dynamixel XL430-W250-T and 4 × Dynamixel XL330-M288-T." }],
+            [{ text: "Both arms — one XL330 frame-and-idler-wheel set; the follower also needs an XL430 idler-wheel set." }],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "What the repository says it costs",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            { text: "The README publishes its own regional sourcing tables. Its US totals are " },
+            { text: "US$199 for the leader arm", href: "https://github.com/jess-moss/koch-v1-1" },
+            { text: " and " },
+            { text: "US$278 for the follower arm", href: "https://github.com/jess-moss/koch-v1-1" },
+            { text: " (EU 305 € / 368 €, UK £222 / £285, CN ¥1,696 / ¥2,251, JP ¥6,993 / ¥15,446). These are the project's own figures for its own parts list, not supplier quotes — and the README warns its buy links currently cover only the US, EU, UK, China and Japan." },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Printing the parts",
+      blocks: [
+        { type: "p", segments: [{ text: "The structural parts are 3D printed. The README's suggested settings:" }] },
+        {
+          type: "ul",
+          items: [
+            [{ text: "Layer height ≥ 0.2 mm; nozzle ≤ 0.4 mm." }],
+            [{ text: "Material: PLA+, ABS, PETG or another reasonably strong plastic." }],
+            [{ text: "Infill ≈ 30%." }],
+            [{ text: "Print one of each part in hardware/leader/STL (8 parts, including the Leader_Platform) and hardware/follower/STL (7 parts)." }],
+            [{ text: "Optional parts: HuggingFace_Block and LeRobot_Block." }],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Electronics and power",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            [{ text: "One Waveshare Serial Bus Servo Driver Board per arm." }],
+            [{ text: "Leader arm runs from a 5 V supply; the follower from 12 V, with a voltage reducer." }],
+            [{ text: "Both arms connect to the computer over USB-C." }],
+            [{ text: "No soldering and no manual converter adjustment are required to assemble it." }],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Assembling and running it",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            { text: "Assembly follows the project's own video walkthrough: " },
+            { text: "assembly video (YouTube)", href: "https://www.youtube.com/watch?v=8nQIg9BwwTk" },
+            { text: ". The README notes one deviation from the video: the Leader_Platform is now fastened with four M2x5 machine screws and four M2 nuts rather than snapped on, because the snap fit was loose on some printers — you temporarily remove the Waveshare driver board to reach the two rear fasteners." },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Source and citation",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            { text: "Every figure above is quoted from the " },
+            { text: "jess-moss/koch-v1-1", href: "https://github.com/jess-moss/koch-v1-1" },
+            { text: " README (Apache-2.0), retrieved 2026-11-29. Per-part observed catalogue prices, where we have them, stay separate from these upstream list prices." },
+          ],
+        },
+      ],
+    },
+  ],
 };
 
 export function projectEditorial(slug: string): EditorialSection[] | undefined {

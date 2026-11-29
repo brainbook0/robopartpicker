@@ -12,6 +12,7 @@ const openmower = projectEditorial("openmower") ?? [];
 const opencat = projectEditorial("opencat-quadruped-robot") ?? [];
 const donkeycar = projectEditorial("donkeycar") ?? [];
 const stanfordDoggo = projectEditorial("nate711-stanforddoggoproject") ?? [];
+const koch = projectEditorial("koch-v1-1") ?? [];
 
 describe("ProjectEditorial", () => {
   it("renders nothing when the project has no curated notes", () => {
@@ -139,5 +140,19 @@ describe("ProjectEditorial", () => {
     const repos = screen.getAllByRole("link", { name: "Nate711/StanfordDoggoProject" });
     expect(repos.length).toBeGreaterThan(0);
     expect(repos[0]).toHaveAttribute("href", "https://github.com/Nate711/StanfordDoggoProject");
+  });
+
+  it("renders the source-backed Koch v1.1 build notes", () => {
+    render(<ProjectEditorial sections={koch} />);
+    expect(screen.getByText("Koch v1.1 at a glance")).toBeInTheDocument();
+    expect(screen.getByText("The two arms and their motors")).toBeInTheDocument();
+    expect(screen.getByText("What the repository says it costs")).toBeInTheDocument();
+    // The repository's own US totals, as written upstream.
+    expect(screen.getAllByText(/US\$199/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/US\$278/).length).toBeGreaterThan(0);
+    // The repo link is cited in three sections, so allow >1 match.
+    const repos = screen.getAllByRole("link", { name: "jess-moss/koch-v1-1" });
+    expect(repos.length).toBeGreaterThan(0);
+    expect(repos[0]).toHaveAttribute("href", "https://github.com/jess-moss/koch-v1-1");
   });
 });
