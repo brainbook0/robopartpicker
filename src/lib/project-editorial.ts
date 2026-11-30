@@ -1372,6 +1372,117 @@ export const PROJECT_EDITORIAL: Record<string, EditorialSection[]> = {
       ],
     },
   ],
+  "parol6-desktop-robot-arm": [
+    {
+      heading: "PAROL6 at a glance",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            {
+              text: "PAROL6 is an open-source, 3D-printed 6-axis desktop robot arm from Source Robotics, designed — in the project's own words — like an industrial robot, in its mechanics, its control software and the way you use it. The STL files, the bill of materials, the building instructions and the control software are all published, so you can print and build it yourself or buy a kit or a finished arm.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          segments: [
+            { text: "Source: " },
+            { text: "Source-Robotics/PAROL6-Desktop-robot-arm", href: "https://github.com/source-robotics/parol6-desktop-robot-arm" },
+            { text: " README (retrieved 2026-11-30)." },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "The specifications the repository quotes",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            [{ text: "6 axes, driven by stepper motors." }],
+            [{ text: "408 mm reach." }],
+            [{ text: "0.5 to 1 kg payload." }],
+            [{ text: "0.1 mm repeatability." }],
+            [{ text: "5.5 kg arm weight." }],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "What is in the repository",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            [{ text: "STL files — every printed part, plus small-print-bed versions and the gripper holders." }],
+            [{ text: "A bill of materials with a shop link and a reference image for every part." }],
+            [{ text: "Building instructions (a PDF assembly manual) and a print table giving the print settings for each part." }],
+            [{ text: "The control-board firmware (PlatformIO) and its separate test firmware." }],
+            [{ text: "URDF and MuJoCo models for simulation, and an Extras folder covering Leap Motion hand control." }],
+          ],
+        },
+        {
+          type: "p",
+          segments: [{ text: "The latest release bundles the print files, the BOM and the instructions as ready downloads." }],
+        },
+      ],
+    },
+    {
+      heading: "Building, buying and running it",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            [{ text: "Buy a kit or a built robot from Source Robotics at source-robotics.com." }],
+            [{ text: "Build your own: the BOM, print files, print table and building instructions live in the repository, with the online build guide and quick start at docs.source-robotics.com/PAROL-docs." }],
+            [{ text: "Program it: the PAROL Commander desktop software, a Python API, or ROS 2 with MoveIt." }],
+            [{ text: "Simulate it: the URDF and MuJoCo models in parol6_description, pulled from robot_descriptions." }],
+            [{ text: "Add a gripper: the SSG-48 adaptive electric gripper, the MSG AI stepper gripper, or pneumatic and vacuum end-effectors." }],
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Licensing",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            {
+              text: "The hardware — the STL files, the BOM, the building instructions, the print table and the robot models — is under CERN-OHL-S-2.0, the CERN Open Hardware Licence v2 (strongly reciprocal); the control-board firmware is GPL-3.0, and its bundled libraries keep their own licences. The project notes that until 4 November 2026 the whole repository was under GPL-3.0, which is why older catalogue records may still show that identifier.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Community and safety",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            { text: "The project has an active community on its Discord, GitHub Discussions and Issues, and a build log on " },
+            { text: "Hackaday", href: "https://hackaday.io/project/191860-parol6-desktop-robotic-arm" },
+            { text: ". The repository carries a prominent safety warning: it involves lethal voltages and other serious hazards, and the full safety document must be read before using any project files." },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Source and citation",
+      blocks: [
+        {
+          type: "p",
+          segments: [
+            { text: "Every figure above is quoted from the " },
+            { text: "Source-Robotics/PAROL6-Desktop-robot-arm", href: "https://github.com/source-robotics/parol6-desktop-robot-arm" },
+            { text: " README, retrieved 2026-11-30. Per-part observed catalogue prices, where we have them, stay separate from these upstream figures." },
+          ],
+        },
+      ],
+    },
+  ],
 };
 
 export function projectEditorial(slug: string): EditorialSection[] | undefined {

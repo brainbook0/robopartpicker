@@ -24,6 +24,7 @@ beforeAll(async () => {
     insertProject("p-donkeycar", "donkeycar", "Donkeycar"),
     insertProject("p-stanford-doggo", "nate711-stanforddoggoproject", "Stanford Doggo"),
     insertProject("p-koch", "koch-v1-1", "Koch v1.1"),
+    insertProject("p-parol6", "parol6-desktop-robot-arm", "PAROL6 Desktop Robot Arm"),
     insertProject("p-other", "some-other-robot", "Some Other Robot"),
   ]);
 });
@@ -132,6 +133,18 @@ describe("curated project editorial section", () => {
     expect(doc.bodyHtml).toContain("Dynamixel XL330-M077-T");
     expect(doc.bodyHtml).toContain("US$199");
     expect(doc.bodyHtml).toContain("github.com/jess-moss/koch-v1-1");
+    expect(doc.robots).toMatch(/^index,follow/u);
+  });
+
+  it("injects the PAROL6 build notes on its project page", async () => {
+    const doc = await resolveSeoDocument(env.DB, "/projects/parol6-desktop-robot-arm", origin);
+    expect(doc.bodyHtml).toContain("PAROL6 at a glance");
+    expect(doc.bodyHtml).toContain("The specifications the repository quotes");
+    expect(doc.bodyHtml).toContain("408 mm reach");
+    expect(doc.bodyHtml).toContain("0.1 mm repeatability");
+    expect(doc.bodyHtml).toContain("CERN-OHL-S-2.0");
+    // The guide is attributed to the upstream repository, not asserted as our own claim.
+    expect(doc.bodyHtml).toContain("github.com/source-robotics/parol6-desktop-robot-arm");
     expect(doc.robots).toMatch(/^index,follow/u);
   });
 });

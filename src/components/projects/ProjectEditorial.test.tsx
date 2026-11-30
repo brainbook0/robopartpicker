@@ -13,6 +13,7 @@ const opencat = projectEditorial("opencat-quadruped-robot") ?? [];
 const donkeycar = projectEditorial("donkeycar") ?? [];
 const stanfordDoggo = projectEditorial("nate711-stanforddoggoproject") ?? [];
 const koch = projectEditorial("koch-v1-1") ?? [];
+const parol6 = projectEditorial("parol6-desktop-robot-arm") ?? [];
 
 describe("ProjectEditorial", () => {
   it("renders nothing when the project has no curated notes", () => {
@@ -154,5 +155,19 @@ describe("ProjectEditorial", () => {
     const repos = screen.getAllByRole("link", { name: "jess-moss/koch-v1-1" });
     expect(repos.length).toBeGreaterThan(0);
     expect(repos[0]).toHaveAttribute("href", "https://github.com/jess-moss/koch-v1-1");
+  });
+
+  it("renders the source-backed PAROL6 build notes", () => {
+    render(<ProjectEditorial sections={parol6} />);
+    expect(screen.getByText("PAROL6 at a glance")).toBeInTheDocument();
+    expect(screen.getByText("The specifications the repository quotes")).toBeInTheDocument();
+    expect(screen.getByText("Building, buying and running it")).toBeInTheDocument();
+    // The repository's own specification figures, as written upstream.
+    expect(screen.getByText(/408 mm reach/)).toBeInTheDocument();
+    expect(screen.getByText(/0.1 mm repeatability/)).toBeInTheDocument();
+    // The repo link is cited in two sections, so allow >1 match; all point at the same repo.
+    const repos = screen.getAllByRole("link", { name: "Source-Robotics/PAROL6-Desktop-robot-arm" });
+    expect(repos.length).toBeGreaterThan(0);
+    expect(repos[0]).toHaveAttribute("href", "https://github.com/source-robotics/parol6-desktop-robot-arm");
   });
 });
